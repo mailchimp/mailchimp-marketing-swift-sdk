@@ -24,459 +24,233 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-swift-sdk: 0.36.2
-current_generation: ed81ff5529eebff2a622f6ae7f6b7405ade97206
+  - commit_sha: aa355347e3fb96f9e0a569e72d11cd4d9c9cddf2
+    tree_hash: 161cc29c53465d449af6e5c595807cea7a850b39
+    timestamp: 2026-12-11T18:07:49.777Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-swift-sdk: 0.37.7
+current_generation: aa355347e3fb96f9e0a569e72d11cd4d9c9cddf2
 patches:
-  - id: patch-50fa600f
-    content_hash: sha256:5aa0ab7d1c9a8fc8707af20bf7b288559814ade3249c18db4e3a761713e2f91a
-    original_commit: 50fa600f74f0b48dffe4d104e729c399f83ec599
-    original_message: Create LICENSE file
-    original_author: Keith Baxter <keith_baxter@intuit.com>
-    base_generation: ed81ff5529eebff2a622f6ae7f6b7405ade97206
+  - id: patch-3b691726
+    content_hash: sha256:24a044ddc7ab44c5accc0e85018a1f66bbdff1747365a197acd8b7f0eca90f9e
+    original_commit: 3b691726a3ce050d85c06bb4066934da6495347f
+    original_message: Release 1.0.3
+    original_author: mailchimp-api-bot <idi-api-core@intuit.com>
+    base_generation: de9a9e0a3ea7d1ca5b77f17fba74f37e67e9a8ba
     files:
-      - LICENSE
-      - NOTICE
+      - README.md
+      - Sources/Version.swift
     patch_content: |
-      diff --git a/LICENSE b/LICENSE
-      new file mode 100644
-      index 0000000..261eeb9
-      --- /dev/null
-      +++ b/LICENSE
-      @@ -0,0 +1,201 @@
-      +                                 Apache License
-      +                           Version 2.0, January 2004
-      +                        http://www.apache.org/licenses/
-      +
-      +   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-      +
-      +   1. Definitions.
-      +
-      +      "License" shall mean the terms and conditions for use, reproduction,
-      +      and distribution as defined by Sections 1 through 9 of this document.
-      +
-      +      "Licensor" shall mean the copyright owner or entity authorized by
-      +      the copyright owner that is granting the License.
-      +
-      +      "Legal Entity" shall mean the union of the acting entity and all
-      +      other entities that control, are controlled by, or are under common
-      +      control with that entity. For the purposes of this definition,
-      +      "control" means (i) the power, direct or indirect, to cause the
-      +      direction or management of such entity, whether by contract or
-      +      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      +      outstanding shares, or (iii) beneficial ownership of such entity.
-      +
-      +      "You" (or "Your") shall mean an individual or Legal Entity
-      +      exercising permissions granted by this License.
-      +
-      +      "Source" form shall mean the preferred form for making modifications,
-      +      including but not limited to software source code, documentation
-      +      source, and configuration files.
-      +
-      +      "Object" form shall mean any form resulting from mechanical
-      +      transformation or translation of a Source form, including but
-      +      not limited to compiled object code, generated documentation,
-      +      and conversions to other media types.
-      +
-      +      "Work" shall mean the work of authorship, whether in Source or
-      +      Object form, made available under the License, as indicated by a
-      +      copyright notice that is included in or attached to the work
-      +      (an example is provided in the Appendix below).
-      +
-      +      "Derivative Works" shall mean any work, whether in Source or Object
-      +      form, that is based on (or derived from) the Work and for which the
-      +      editorial revisions, annotations, elaborations, or other modifications
-      +      represent, as a whole, an original work of authorship. For the purposes
-      +      of this License, Derivative Works shall not include works that remain
-      +      separable from, or merely link (or bind by name) to the interfaces of,
-      +      the Work and Derivative Works thereof.
-      +
-      +      "Contribution" shall mean any work of authorship, including
-      +      the original version of the Work and any modifications or additions
-      +      to that Work or Derivative Works thereof, that is intentionally
-      +      submitted to Licensor for inclusion in the Work by the copyright owner
-      +      or by an individual or Legal Entity authorized to submit on behalf of
-      +      the copyright owner. For the purposes of this definition, "submitted"
-      +      means any form of electronic, verbal, or written communication sent
-      +      to the Licensor or its representatives, including but not limited to
-      +      communication on electronic mailing lists, source code control systems,
-      +      and issue tracking systems that are managed by, or on behalf of, the
-      +      Licensor for the purpose of discussing and improving the Work, but
-      +      excluding communication that is conspicuously marked or otherwise
-      +      designated in writing by the copyright owner as "Not a Contribution."
-      +
-      +      "Contributor" shall mean Licensor and any individual or Legal Entity
-      +      on behalf of whom a Contribution has been received by Licensor and
-      +      subsequently incorporated within the Work.
-      +
-      +   2. Grant of Copyright License. Subject to the terms and conditions of
-      +      this License, each Contributor hereby grants to You a perpetual,
-      +      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      +      copyright license to reproduce, prepare Derivative Works of,
-      +      publicly display, publicly perform, sublicense, and distribute the
-      +      Work and such Derivative Works in Source or Object form.
-      +
-      +   3. Grant of Patent License. Subject to the terms and conditions of
-      +      this License, each Contributor hereby grants to You a perpetual,
-      +      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      +      (except as stated in this section) patent license to make, have made,
-      +      use, offer to sell, sell, import, and otherwise transfer the Work,
-      +      where such license applies only to those patent claims licensable
-      +      by such Contributor that are necessarily infringed by their
-      +      Contribution(s) alone or by combination of their Contribution(s)
-      +      with the Work to which such Contribution(s) was submitted. If You
-      +      institute patent litigation against any entity (including a
-      +      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      +      or a Contribution incorporated within the Work constitutes direct
-      +      or contributory patent infringement, then any patent licenses
-      +      granted to You under this License for that Work shall terminate
-      +      as of the date such litigation is filed.
-      +
-      +   4. Redistribution. You may reproduce and distribute copies of the
-      +      Work or Derivative Works thereof in any medium, with or without
-      +      modifications, and in Source or Object form, provided that You
-      +      meet the following conditions:
-      +
-      +      (a) You must give any other recipients of the Work or
-      +          Derivative Works a copy of this License; and
-      +
-      +      (b) You must cause any modified files to carry prominent notices
-      +          stating that You changed the files; and
-      +
-      +      (c) You must retain, in the Source form of any Derivative Works
-      +          that You distribute, all copyright, patent, trademark, and
-      +          attribution notices from the Source form of the Work,
-      +          excluding those notices that do not pertain to any part of
-      +          the Derivative Works; and
-      +
-      +      (d) If the Work includes a "NOTICE" text file as part of its
-      +          distribution, then any Derivative Works that You distribute must
-      +          include a readable copy of the attribution notices contained
-      +          within such NOTICE file, excluding those notices that do not
-      +          pertain to any part of the Derivative Works, in at least one
-      +          of the following places: within a NOTICE text file distributed
-      +          as part of the Derivative Works; within the Source form or
-      +          documentation, if provided along with the Derivative Works; or,
-      +          within a display generated by the Derivative Works, if and
-      +          wherever such third-party notices normally appear. The contents
-      +          of the NOTICE file are for informational purposes only and
-      +          do not modify the License. You may add Your own attribution
-      +          notices within Derivative Works that You distribute, alongside
-      +          or as an addendum to the NOTICE text from the Work, provided
-      +          that such additional attribution notices cannot be construed
-      +          as modifying the License.
-      +
-      +      You may add Your own copyright statement to Your modifications and
-      +      may provide additional or different license terms and conditions
-      +      for use, reproduction, or distribution of Your modifications, or
-      +      for any such Derivative Works as a whole, provided Your use,
-      +      reproduction, and distribution of the Work otherwise complies with
-      +      the conditions stated in this License.
-      +
-      +   5. Submission of Contributions. Unless You explicitly state otherwise,
-      +      any Contribution intentionally submitted for inclusion in the Work
-      +      by You to the Licensor shall be under the terms and conditions of
-      +      this License, without any additional terms or conditions.
-      +      Notwithstanding the above, nothing herein shall supersede or modify
-      +      the terms of any separate license agreement you may have executed
-      +      with Licensor regarding such Contributions.
-      +
-      +   6. Trademarks. This License does not grant permission to use the trade
-      +      names, trademarks, service marks, or product names of the Licensor,
-      +      except as required for reasonable and customary use in describing the
-      +      origin of the Work and reproducing the content of the NOTICE file.
-      +
-      +   7. Disclaimer of Warranty. Unless required by applicable law or
-      +      agreed to in writing, Licensor provides the Work (and each
-      +      Contributor provides its Contributions) on an "AS IS" BASIS,
-      +      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      +      implied, including, without limitation, any warranties or conditions
-      +      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      +      PARTICULAR PURPOSE. You are solely responsible for determining the
-      +      appropriateness of using or redistributing the Work and assume any
-      +      risks associated with Your exercise of permissions under this License.
-      +
-      +   8. Limitation of Liability. In no event and under no legal theory,
-      +      whether in tort (including negligence), contract, or otherwise,
-      +      unless required by applicable law (such as deliberate and grossly
-      +      negligent acts) or agreed to in writing, shall any Contributor be
-      +      liable to You for damages, including any direct, indirect, special,
-      +      incidental, or consequential damages of any character arising as a
-      +      result of this License or out of the use or inability to use the
-      +      Work (including but not limited to damages for loss of goodwill,
-      +      work stoppage, computer failure or malfunction, or any and all
-      +      other commercial damages or losses), even if such Contributor
-      +      has been advised of the possibility of such damages.
-      +
-      +   9. Accepting Warranty or Additional Liability. While redistributing
-      +      the Work or Derivative Works thereof, You may choose to offer,
-      +      and charge a fee for, acceptance of support, warranty, indemnity,
-      +      or other liability obligations and/or rights consistent with this
-      +      License. However, in accepting such obligations, You may act only
-      +      on Your own behalf and on Your sole responsibility, not on behalf
-      +      of any other Contributor, and only if You agree to indemnify,
-      +      defend, and hold each Contributor harmless for any liability
-      +      incurred by, or claims asserted against, such Contributor by reason
-      +      of your accepting any such warranty or additional liability.
-      +
-      +   END OF TERMS AND CONDITIONS
-      +
-      +   APPENDIX: How to apply the Apache License to your work.
-      +
-      +      To apply the Apache License to your work, attach the following
-      +      boilerplate notice, with the fields enclosed by brackets "[]"
-      +      replaced with your own identifying information. (Don't include
-      +      the brackets!)  The text should be enclosed in the appropriate
-      +      comment syntax for the file format. We also recommend that a
-      +      file or class name and description of purpose be included on the
-      +      same "printed page" as the copyright notice for easier
-      +      identification within third-party archives.
-      +
-      +   Copyright [yyyy] [name of copyright owner]
-      +
-      +   Licensed under the Apache License, Version 2.0 (the "License");
-      +   you may not use this file except in compliance with the License.
-      +   You may obtain a copy of the License at
-      +
-      +       http://www.apache.org/licenses/LICENSE-2.0
-      +
-      +   Unless required by applicable law or agreed to in writing, software
-      +   distributed under the License is distributed on an "AS IS" BASIS,
-      +   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-      +   See the License for the specific language governing permissions and
-      +   limitations under the License.
-      diff --git a/NOTICE b/NOTICE
-      new file mode 100644
-      index 0000000..b958186
-      --- /dev/null
-      +++ b/NOTICE
-      @@ -0,0 +1,13 @@
-      +Copyright 2026 Intuit Inc.
-      +
-      +Licensed under the Apache License, Version 2.0 (the "License");
-      +you may not use this file except in compliance with the License.
-      +You may obtain a copy of the License at
-      +
-      +    http://www.apache.org/licenses/LICENSE-2.0
-      +
-      +Unless required by applicable law or agreed to in writing, software
-      +distributed under the License is distributed on an "AS IS" BASIS,
-      +WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-      +See the License for the specific language governing permissions and
-      +limitations under the License.
+      diff --git a/README.md b/README.md
+      index c98d25a..25b6f57 100644
+      --- a/README.md
+      +++ b/README.md
+      @@ -1,5 +1,6 @@
+       # Mailchimp Swift Library
+       
+      +[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-swift-sdk)
+       ![SwiftPM compatible](https://img.shields.io/badge/SwiftPM-compatible-orange.svg)
+       
+       The Mailchimp Swift library provides convenient access to the Mailchimp APIs from Swift.
+      @@ -35,7 +36,7 @@ With Swift Package Manager (SPM), add the following to the top-level `dependenci
+       
+       ```swift
+       dependencies: [
+      -    .package(url: "https://github.com/mailchimp/mailchimp-marketing-swift-sdk", from: "0.0.223"),
+      +    .package(url: "https://github.com/mailchimp/mailchimp-marketing-swift-sdk", from: "1.0.3"),
+       ]
+       ```
+       
+      diff --git a/Sources/Version.swift b/Sources/Version.swift
+      index a750ed3..2e7d10b 100644
+      --- a/Sources/Version.swift
+      +++ b/Sources/Version.swift
+      @@ -1 +1 @@
+      -public let sdkVersion = "0.0.223"
+      +public let sdkVersion = "1.0.3"
     theirs_snapshot:
-      LICENSE: |2
-                                         Apache License
-                                   Version 2.0, January 2004
-                                http://www.apache.org/licenses/
+      README.md: |
+        # Mailchimp Swift Library
 
-           TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+        [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fmailchimp%2Fmailchimp-marketing-swift-sdk)
+        ![SwiftPM compatible](https://img.shields.io/badge/SwiftPM-compatible-orange.svg)
 
-           1. Definitions.
+        The Mailchimp Swift library provides convenient access to the Mailchimp APIs from Swift.
 
-              "License" shall mean the terms and conditions for use, reproduction,
-              and distribution as defined by Sections 1 through 9 of this document.
+        ## Table of Contents
 
-              "Licensor" shall mean the copyright owner or entity authorized by
-              the copyright owner that is granting the License.
+        - [Requirements](#requirements)
+        - [Installation](#installation)
+        - [Reference](#reference)
+        - [Usage](#usage)
+        - [Environments](#environments)
+        - [Errors](#errors)
+        - [Request Types](#request-types)
+        - [Advanced](#advanced)
+          - [Additional Headers](#additional-headers)
+          - [Additional Query String Parameters](#additional-query-string-parameters)
+          - [Timeouts](#timeouts)
+          - [Custom Networking Client](#custom-networking-client)
+        - [Contributing](#contributing)
 
-              "Legal Entity" shall mean the union of the acting entity and all
-              other entities that control, are controlled by, or are under common
-              control with that entity. For the purposes of this definition,
-              "control" means (i) the power, direct or indirect, to cause the
-              direction or management of such entity, whether by contract or
-              otherwise, or (ii) ownership of fifty percent (50%) or more of the
-              outstanding shares, or (iii) beneficial ownership of such entity.
+        ## Requirements
 
-              "You" (or "Your") shall mean an individual or Legal Entity
-              exercising permissions granted by this License.
+        This SDK requires:
+        - Swift 5.7+
+        - iOS 15+
+        - macOS 12+
+        - tvOS 15+
+        - watchOS 8+
 
-              "Source" form shall mean the preferred form for making modifications,
-              including but not limited to software source code, documentation
-              source, and configuration files.
+        ## Installation
 
-              "Object" form shall mean any form resulting from mechanical
-              transformation or translation of a Source form, including but
-              not limited to compiled object code, generated documentation,
-              and conversions to other media types.
+        With Swift Package Manager (SPM), add the following to the top-level `dependencies` array within your `Package.swift` file:
 
-              "Work" shall mean the work of authorship, whether in Source or
-              Object form, made available under the License, as indicated by a
-              copyright notice that is included in or attached to the work
-              (an example is provided in the Appendix below).
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/mailchimp/mailchimp-marketing-swift-sdk", from: "1.0.3"),
+        ]
+        ```
 
-              "Derivative Works" shall mean any work, whether in Source or Object
-              form, that is based on (or derived from) the Work and for which the
-              editorial revisions, annotations, elaborations, or other modifications
-              represent, as a whole, an original work of authorship. For the purposes
-              of this License, Derivative Works shall not include works that remain
-              separable from, or merely link (or bind by name) to the interfaces of,
-              the Work and Derivative Works thereof.
+        ## Reference
 
-              "Contribution" shall mean any work of authorship, including
-              the original version of the Work and any modifications or additions
-              to that Work or Derivative Works thereof, that is intentionally
-              submitted to Licensor for inclusion in the Work by the copyright owner
-              or by an individual or Legal Entity authorized to submit on behalf of
-              the copyright owner. For the purposes of this definition, "submitted"
-              means any form of electronic, verbal, or written communication sent
-              to the Licensor or its representatives, including but not limited to
-              communication on electronic mailing lists, source code control systems,
-              and issue tracking systems that are managed by, or on behalf of, the
-              Licensor for the purpose of discussing and improving the Work, but
-              excluding communication that is conspicuously marked or otherwise
-              designated in writing by the copyright owner as "Not a Contribution."
+        A full reference for this library is available [here](https://github.com/mailchimp/mailchimp-marketing-swift-sdk/blob/HEAD/./reference.md).
 
-              "Contributor" shall mean Licensor and any individual or Legal Entity
-              on behalf of whom a Contribution has been received by Licensor and
-              subsequently incorporated within the Work.
+        ## Usage
 
-           2. Grant of Copyright License. Subject to the terms and conditions of
-              this License, each Contributor hereby grants to You a perpetual,
-              worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-              copyright license to reproduce, prepare Derivative Works of,
-              publicly display, publicly perform, sublicense, and distribute the
-              Work and such Derivative Works in Source or Object form.
+        Instantiate and use the client with the following:
 
-           3. Grant of Patent License. Subject to the terms and conditions of
-              this License, each Contributor hereby grants to You a perpetual,
-              worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-              (except as stated in this section) patent license to make, have made,
-              use, offer to sell, sell, import, and otherwise transfer the Work,
-              where such license applies only to those patent claims licensable
-              by such Contributor that are necessarily infringed by their
-              Contribution(s) alone or by combination of their Contribution(s)
-              with the Work to which such Contribution(s) was submitted. If You
-              institute patent litigation against any entity (including a
-              cross-claim or counterclaim in a lawsuit) alleging that the Work
-              or a Contribution incorporated within the Work constitutes direct
-              or contributory patent infringement, then any patent licenses
-              granted to You under this License for that Work shall terminate
-              as of the date such litigation is filed.
+        ```swift
+        import Foundation
+        import Mailchimp
 
-           4. Redistribution. You may reproduce and distribute copies of the
-              Work or Derivative Works thereof in any medium, with or without
-              modifications, and in Source or Object form, provided that You
-              meet the following conditions:
+        private func main() async throws {
+            let client = MailchimpClient(token: "<token>")
 
-              (a) You must give any other recipients of the Work or
-                  Derivative Works a copy of this License; and
+            _ = try await client.accountExports.create(request: .init(includeStages: [
+                .audiences,
+                .galleryFiles
+            ]))
+        }
 
-              (b) You must cause any modified files to carry prominent notices
-                  stating that You changed the files; and
+        try await main()
+        ```
 
-              (c) You must retain, in the Source form of any Derivative Works
-                  that You distribute, all copyright, patent, trademark, and
-                  attribution notices from the Source form of the Work,
-                  excluding those notices that do not pertain to any part of
-                  the Derivative Works; and
+        ## Environments
 
-              (d) If the Work includes a "NOTICE" text file as part of its
-                  distribution, then any Derivative Works that You distribute must
-                  include a readable copy of the attribution notices contained
-                  within such NOTICE file, excluding those notices that do not
-                  pertain to any part of the Derivative Works, in at least one
-                  of the following places: within a NOTICE text file distributed
-                  as part of the Derivative Works; within the Source form or
-                  documentation, if provided along with the Derivative Works; or,
-                  within a display generated by the Derivative Works, if and
-                  wherever such third-party notices normally appear. The contents
-                  of the NOTICE file are for informational purposes only and
-                  do not modify the License. You may add Your own attribution
-                  notices within Derivative Works that You distribute, alongside
-                  or as an addendum to the NOTICE text from the Work, provided
-                  that such additional attribution notices cannot be construed
-                  as modifying the License.
+        This SDK allows you to configure different environments for API requests.
 
-              You may add Your own copyright statement to Your modifications and
-              may provide additional or different license terms and conditions
-              for use, reproduction, or distribution of Your modifications, or
-              for any such Derivative Works as a whole, provided Your use,
-              reproduction, and distribution of the Work otherwise complies with
-              the conditions stated in this License.
+        ```swift
+        import Mailchimp
 
-           5. Submission of Contributions. Unless You explicitly state otherwise,
-              any Contribution intentionally submitted for inclusion in the Work
-              by You to the Licensor shall be under the terms and conditions of
-              this License, without any additional terms or conditions.
-              Notwithstanding the above, nothing herein shall supersede or modify
-              the terms of any separate license agreement you may have executed
-              with Licensor regarding such Contributions.
+        let client = MailchimpClient(
+            token: "YOUR_API_KEY",
+            environment: .default
+        )
+        ```
 
-           6. Trademarks. This License does not grant permission to use the trade
-              names, trademarks, service marks, or product names of the Licensor,
-              except as required for reasonable and customary use in describing the
-              origin of the Work and reproducing the content of the NOTICE file.
+        ## Errors
 
-           7. Disclaimer of Warranty. Unless required by applicable law or
-              agreed to in writing, Licensor provides the Work (and each
-              Contributor provides its Contributions) on an "AS IS" BASIS,
-              WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-              implied, including, without limitation, any warranties or conditions
-              of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-              PARTICULAR PURPOSE. You are solely responsible for determining the
-              appropriateness of using or redistributing the Work and assume any
-              risks associated with Your exercise of permissions under this License.
+        The SDK throws a single error enum for all failures. Client-side issues encoding/decoding failures and network errors use dedicated cases, while non-success HTTP responses are wrapped in an `HTTPError` that exposes the status code, a simple classification and an optional decoded message.
 
-           8. Limitation of Liability. In no event and under no legal theory,
-              whether in tort (including negligence), contract, or otherwise,
-              unless required by applicable law (such as deliberate and grossly
-              negligent acts) or agreed to in writing, shall any Contributor be
-              liable to You for damages, including any direct, indirect, special,
-              incidental, or consequential damages of any character arising as a
-              result of this License or out of the use or inability to use the
-              Work (including but not limited to damages for loss of goodwill,
-              work stoppage, computer failure or malfunction, or any and all
-              other commercial damages or losses), even if such Contributor
-              has been advised of the possibility of such damages.
+        ```swift
+        import Mailchimp
 
-           9. Accepting Warranty or Additional Liability. While redistributing
-              the Work or Derivative Works thereof, You may choose to offer,
-              and charge a fee for, acceptance of support, warranty, indemnity,
-              or other liability obligations and/or rights consistent with this
-              License. However, in accepting such obligations, You may act only
-              on Your own behalf and on Your sole responsibility, not on behalf
-              of any other Contributor, and only if You agree to indemnify,
-              defend, and hold each Contributor harmless for any liability
-              incurred by, or claims asserted against, such Contributor by reason
-              of your accepting any such warranty or additional liability.
+        let client = MailchimpClient(token: "YOUR_API_KEY")
 
-           END OF TERMS AND CONDITIONS
+        do {
+            let response = try await client.accountExports.create(...)
+            // Handle successful response
+        } catch let error as MailchimpError {
+            switch error {
+            case .httpError(let httpError):
+                print("Status code:", httpError.statusCode)
+                print("Kind:", httpError.kind)
+                print("Message:", httpError.body?.message ?? httpError.localizedDescription)
+            case .encodingError(let underlying):
+                print("Encoding error:", underlying)
+            case .networkError(let underlying):
+                print("Network error:", underlying)
+            default:
+                print("Other client error:", error)
+            }
+        } catch {
+            print("Unexpected error:", error)
+        }
+        ```
 
-           APPENDIX: How to apply the Apache License to your work.
+        ## Request Types
 
-              To apply the Apache License to your work, attach the following
-              boilerplate notice, with the fields enclosed by brackets "[]"
-              replaced with your own identifying information. (Don't include
-              the brackets!)  The text should be enclosed in the appropriate
-              comment syntax for the file format. We also recommend that a
-              file or class name and description of purpose be included on the
-              same "printed page" as the copyright notice for easier
-              identification within third-party archives.
+        The SDK exports all request types as Swift structs. Simply import the SDK module to access them:
 
-           Copyright [yyyy] [name of copyright owner]
+        ```swift
+        import Mailchimp
 
-           Licensed under the Apache License, Version 2.0 (the "License");
-           you may not use this file except in compliance with the License.
-           You may obtain a copy of the License at
+        let request = Requests.CreateAccountExportsRequest(
+            ...
+        )
+        ```
 
-               http://www.apache.org/licenses/LICENSE-2.0
+        ## Advanced
 
-           Unless required by applicable law or agreed to in writing, software
-           distributed under the License is distributed on an "AS IS" BASIS,
-           WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-           See the License for the specific language governing permissions and
-           limitations under the License.
-      NOTICE: |
-        Copyright 2026 Intuit Inc.
+        ### Additional Headers
 
-        Licensed under the Apache License, Version 2.0 (the "License");
-        you may not use this file except in compliance with the License.
-        You may obtain a copy of the License at
+        If you would like to send additional headers as part of the request, use the `additionalHeaders` request option.
 
-            http://www.apache.org/licenses/LICENSE-2.0
+        ```swift
+        try await client.accountExports.create(..., requestOptions: .init(
+            additionalHeaders: [
+                "X-Custom-Header": "custom value"
+            ]
+        ))
+        ```
 
-        Unless required by applicable law or agreed to in writing, software
-        distributed under the License is distributed on an "AS IS" BASIS,
-        WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-        See the License for the specific language governing permissions and
-        limitations under the License.
-    user_owned: true
+        ### Additional Query String Parameters
+
+        If you would like to send additional query string parameters as part of the request, use the `additionalQueryParameters` request option.
+
+        ```swift
+        try await client.accountExports.create(..., requestOptions: .init(
+            additionalQueryParameters: [
+                "custom_query_param_key": "custom_query_param_value"
+            ]
+        ))
+        ```
+
+        ### Timeouts
+
+        The SDK defaults to a 60-second timeout. Use the `timeout` option to configure this behavior.
+
+        ```swift
+        try await client.accountExports.create(..., requestOptions: .init(
+            timeout: 30
+        ))
+        ```
+
+        ### Custom Networking Client
+
+        The SDK allows you to customize the underlying `URLSession` used for HTTP requests. Use the `urlSession` option to provide your own configured `URLSession` instance.
+
+        ```swift
+        import Foundation
+        import Mailchimp
+
+        let client = MailchimpClient(
+            token: "YOUR_API_KEY",
+            urlSession: // Provide your implementation here
+        )
+        ```
+
+        ## Contributing
+
+        While we value open-source contributions to this SDK, this library is generated programmatically.
+        Additions made directly to this library would have to be moved over to our generation code,
+        otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
+        a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
+        an issue first to discuss with us!
+
+        On the other hand, contributions to the README are always very welcome!
+      Sources/Version.swift: |
+        public let sdkVersion = "1.0.3"
+    status: unresolved
