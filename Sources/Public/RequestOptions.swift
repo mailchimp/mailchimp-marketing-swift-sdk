@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 /// Options for customizing an individual API request.
@@ -22,8 +38,20 @@ public struct RequestOptions {
     /// Additional query parameters to include in the request URL. These are merged with any parameters generated from the request model.
     let additionalQueryParameters: [Swift.String: Swift.String]?
 
-    /// Additional body parameters to include in the request payload. These are merged with any parameters generated from the request model.
+    /// Additional string-valued properties to merge into the JSON request body, keyed by their wire-format (JSON) names.
+    ///
+    /// Values are sent as JSON strings. Use `additionalBodyProperties` to send other JSON values (booleans, numbers, arrays, objects, or `null`).
+    /// See `additionalBodyProperties` for how these properties are merged into the request body.
     let additionalBodyParameters: [Swift.String: Swift.String]?
+
+    /// Additional properties to merge into the JSON request body, keyed by their wire-format (JSON) names.
+    ///
+    /// Values are merged after the request model is serialized and take precedence over generated fields with the same key,
+    /// as well as over `additionalBodyParameters` entries with the same key.
+    /// If the endpoint has no request body, a JSON object body is created from these properties, except for GET and HEAD
+    /// requests, which are sent without a body.
+    /// Bodies that do not serialize to a JSON object (e.g. arrays), multipart form data, and raw `Data` bodies are left unchanged.
+    let additionalBodyProperties: [Swift.String: JSONValue]?
 
     public init(
         apiKey: Swift.String? = nil,
@@ -32,7 +60,8 @@ public struct RequestOptions {
         maxRetries: Swift.Int? = nil,
         additionalHeaders: [Swift.String: Swift.String]? = nil,
         additionalQueryParameters: [Swift.String: Swift.String]? = nil,
-        additionalBodyParameters: [Swift.String: Swift.String]? = nil
+        additionalBodyParameters: [Swift.String: Swift.String]? = nil,
+        additionalBodyProperties: [Swift.String: JSONValue]? = nil
     ) {
         self.apiKey = apiKey
         self.token = token
@@ -41,5 +70,6 @@ public struct RequestOptions {
         self.additionalHeaders = additionalHeaders
         self.additionalQueryParameters = additionalQueryParameters
         self.additionalBodyParameters = additionalBodyParameters
+        self.additionalBodyProperties = additionalBodyProperties
     }
 }

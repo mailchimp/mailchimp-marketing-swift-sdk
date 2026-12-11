@@ -701,7 +701,7 @@ try await main()
 <dl>
 <dd>
 
-**dataMode:** `CreateAudienceContactRequestDataMode?` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+**dataMode:** `CreateAudienceContactRequestDataMode?` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
     
 </dd>
 </dl>
@@ -827,6 +827,88 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.audiences.<a href="/Sources/Resources/Audiences/AudiencesClient.swift">deleteAudienceContact</a>(audienceId: String, contactId: String, requestOptions: RequestOptions?) -> Void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.audiences.deleteAudienceContact(
+        audienceId: "audience_id",
+        contactId: "contact_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audienceId:** `String` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contactId:** `String` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.audiences.<a href="/Sources/Resources/Audiences/AudiencesClient.swift">patchAudienceContact</a>(audienceId: String, contactId: String, mergeFieldValidationMode: PatchAudienceContactRequestMergeFieldValidationMode?, dataMode: PatchAudienceContactRequestDataMode?, request: Requests.PatchAudienceContactRequest, requestOptions: RequestOptions?) -> AudiencesContact</code></summary>
 <dl>
 <dd>
@@ -906,7 +988,7 @@ try await main()
 <dl>
 <dd>
 
-**dataMode:** `PatchAudienceContactRequestDataMode?` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations or webhooks. In `live mode`, such changes do trigger them.
+**dataMode:** `PatchAudienceContactRequestDataMode?` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
     
 </dd>
 </dl>
@@ -1079,6 +1161,808 @@ try await main()
 <dd>
 
 **contactId:** `String` — The unique id for the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">getSegmentList</a>(fields: [String]?, excludeFields: [String]?, count: Int?, cursor: String?, listId: String, sortField: GetSegmentListRequestSortField?, sortDir: GetSegmentListRequestSortDir?, requestOptions: RequestOptions?) -> GetSegmentListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.getSegmentList(listId: "list_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**fields:** `[String]?` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `[String]?` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Int?` — The number of segments to return. The default is 10. Use a whole number from 1 to 1000. If you use a different value, the API returns a 400 error. The API does not change the value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String?` — To get the next page of segments, set `cursor` to the `next_cursor` value from the previous response. Do not make or change a cursor value. If you do, pagination can stop without notice. To get the first page, do not include `cursor`. If a response does not contain `next_cursor`, there are no more pages. If segments are created or deleted while you get the pages, the response can skip or repeat a segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**listId:** `String` — The unique ID of the list to get segments from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortField:** `GetSegmentListRequestSortField?` — The field to sort the segments by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortDir:** `GetSegmentListRequestSortDir?` — The sort direction. The default is DESC. Use ASC or DESC. The value is not case-sensitive. If you use a different value, the API returns a 400 error.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">createSegment</a>(request: Requests.CreateSegmentRequest, requestOptions: RequestOptions?) -> CreateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.createSegment(request: .init(
+        definition: SegmentDefinition(
+            conditions: [
+                [
+                    "field": .string("merge0"), 
+                    "op": .string("contains"), 
+                    "value": .array([
+                        .string("yahoo.com")
+                    ])
+                ]
+            ],
+            contacts: SegmentDefinitionContacts(
+                email: SegmentDefinitionContactsEmail(
+                    marketing: [
+                        SegmentDefinitionContactsEmailMarketingItem(
+                            sendable: true
+                        )
+                    ]
+                )
+            ),
+            match: .all,
+            schemaVersion: 2
+        ),
+        listId: "a1b2c3d4e5",
+        name: "Example Segment"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">getSegment</a>(segmentId: String, fields: [String]?, excludeFields: [String]?, requestOptions: RequestOptions?) -> GetSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.getSegment(segmentId: "segment_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `[String]?` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `[String]?` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">deleteSegment</a>(segmentId: String, requestOptions: RequestOptions?) -> Void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.deleteSegment(segmentId: "segment_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">updateSegment</a>(segmentId: String, request: Requests.UpdateSegmentRequest, requestOptions: RequestOptions?) -> UpdateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.updateSegment(
+        segmentId: "segment_id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdateSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">createSegmentSnapshot</a>(segmentId: String, requestOptions: RequestOptions?) -> CreateSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.createSegmentSnapshot(segmentId: "segment_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">getSegmentSnapshot</a>(segmentId: String, snapshotId: String, requestOptions: RequestOptions?) -> GetSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.getSegmentSnapshot(
+        segmentId: "segment_id",
+        snapshotId: "snapshot_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshotId:** `String` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">getSegmentSnapshotContactIdList</a>(segmentId: String, snapshotId: String, fields: [String]?, excludeFields: [String]?, count: Int?, limit: Int?, cursor: String?, requestOptions: RequestOptions?) -> GetSegmentSnapshotContactIdListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.getSegmentSnapshotContactIdList(
+        segmentId: "segment_id",
+        snapshotId: "snapshot_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshotId:** `String` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `[String]?` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**excludeFields:** `[String]?` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `Int?` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — The number of members to return in one page. The default is 1000. The maximum is 100000.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `String?` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/Sources/Resources/Segments/SegmentsClient.swift">getSegmentCount</a>(segmentId: String, requestOptions: RequestOptions?) -> GetSegmentCountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.segments.getSegmentCount(segmentId: "segment_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segmentId:** `String` — The unique id for the segment.
     
 </dd>
 </dl>
@@ -5830,7 +6714,7 @@ try await main()
 </dl>
 </details>
 
-## ConnectedSites
+## connected-sites
 <details><summary><code>client.connectedSites.<a href="/Sources/Resources/ConnectedSites/ConnectedSitesClient.swift">list</a>(fields: [String]?, excludeFields: [String]?, count: Int?, offset: Int?, requestOptions: RequestOptions?) -> ListConnectedSitesResponse</code></summary>
 <dl>
 <dd>
@@ -6158,6 +7042,88 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.connectedSites.<a href="/Sources/Resources/ConnectedSites/ConnectedSitesClient.swift">patchConnectedSitesId</a>(connectedSiteId: String, request: Requests.PatchConnectedSitesIdRequest, requestOptions: RequestOptions?) -> ConnectedSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.connectedSites.patchConnectedSitesId(
+        connectedSiteId: "connected_site_id",
+        request: .init(listId: "1a2df69511")
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.PatchConnectedSitesIdRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.connectedSites.<a href="/Sources/Resources/ConnectedSites/ConnectedSitesClient.swift">createActionVerifyScriptInstallation</a>(connectedSiteId: String, requestOptions: RequestOptions?) -> Void</code></summary>
 <dl>
 <dd>
@@ -6192,6 +7158,148 @@ private func main() async throws {
     let client = MailchimpClient(token: "<token>")
 
     _ = try await client.connectedSites.createActionVerifyScriptInstallation(connectedSiteId: "connected_site_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connectedSites.<a href="/Sources/Resources/ConnectedSites/ConnectedSitesClient.swift">postConnectedSitesIdActionsEnablePixel</a>(connectedSiteId: String, requestOptions: RequestOptions?) -> Void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.connectedSites.postConnectedSitesIdActionsEnablePixel(connectedSiteId: "connected_site_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connectedSiteId:** `String` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connectedSites.<a href="/Sources/Resources/ConnectedSites/ConnectedSitesClient.swift">postConnectedSitesIdActionsDisablePixel</a>(connectedSiteId: String, requestOptions: RequestOptions?) -> Void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Mailchimp
+
+private func main() async throws {
+    let client = MailchimpClient(token: "<token>")
+
+    _ = try await client.connectedSites.postConnectedSitesIdActionsDisablePixel(connectedSiteId: "connected_site_id")
 }
 
 try await main()
@@ -18278,7 +19386,7 @@ private func main() async throws {
     _ = try await client.lists.createMemberNote(
         listId: "list_id",
         subscriberHash: "subscriber_hash",
-        request: .init()
+        request: .init(note: "note")
     )
 }
 
@@ -25458,7 +26566,10 @@ import Mailchimp
 private func main() async throws {
     let client = MailchimpClient(token: "<token>")
 
-    _ = try await client.smsCampaigns.create(request: .init(name: "name"))
+    _ = try await client.smsCampaigns.create(request: .init(
+        name: "name",
+        listId: 1
+    ))
 }
 
 try await main()

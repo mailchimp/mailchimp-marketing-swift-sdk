@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 /// A type that can represent any JSON value.
@@ -80,6 +96,43 @@ extension JSONValue {
 
     public init(_ value: [String: JSONValue]) {
         self = .object(value)
+    }
+}
+
+// MARK: - Literal conformances
+extension JSONValue: Swift.ExpressibleByStringLiteral {
+    public init(stringLiteral value: Swift.String) {
+        self = .string(value)
+    }
+}
+
+extension JSONValue: Swift.ExpressibleByIntegerLiteral {
+    public init(integerLiteral value: Swift.Int) {
+        self = .number(Swift.Double(value))
+    }
+}
+
+extension JSONValue: Swift.ExpressibleByFloatLiteral {
+    public init(floatLiteral value: Swift.Double) {
+        self = .number(value)
+    }
+}
+
+extension JSONValue: Swift.ExpressibleByBooleanLiteral {
+    public init(booleanLiteral value: Swift.Bool) {
+        self = .bool(value)
+    }
+}
+
+extension JSONValue: Swift.ExpressibleByArrayLiteral {
+    public init(arrayLiteral elements: JSONValue...) {
+        self = .array(elements)
+    }
+}
+
+extension JSONValue: Swift.ExpressibleByDictionaryLiteral {
+    public init(dictionaryLiteral elements: (Swift.String, JSONValue)...) {
+        self = .object(Swift.Dictionary(elements, uniquingKeysWith: { _, last in last }))
     }
 }
 
