@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 /// High level audience information for who the outreach targets.
@@ -12,6 +28,8 @@ public struct FacebookAdRecipients: Codable, Hashable, Sendable {
     public let recipientCount: Int?
     /// An object representing all segmentation options. This object should contain a `saved_segment_id` to use an existing segment, or you can create a new segment by including both `match` and `conditions` options.
     public let segmentOpts: FacebookAdRecipientsSegmentOpts?
+    /// The segments the campaign is sent to or excludes.
+    public let segments: FacebookAdRecipientsSegments?
     /// A description of the [segment](https://mailchimp.com/help/save-and-manage-segments/) used for the campaign. Formatted as a string marked up with HTML.
     public let segmentText: String?
     /// Additional properties that are not explicitly defined in the schema
@@ -23,6 +41,7 @@ public struct FacebookAdRecipients: Codable, Hashable, Sendable {
         listName: String? = nil,
         recipientCount: Int? = nil,
         segmentOpts: FacebookAdRecipientsSegmentOpts? = nil,
+        segments: FacebookAdRecipientsSegments? = nil,
         segmentText: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -31,6 +50,7 @@ public struct FacebookAdRecipients: Codable, Hashable, Sendable {
         self.listName = listName
         self.recipientCount = recipientCount
         self.segmentOpts = segmentOpts
+        self.segments = segments
         self.segmentText = segmentText
         self.additionalProperties = additionalProperties
     }
@@ -42,6 +62,7 @@ public struct FacebookAdRecipients: Codable, Hashable, Sendable {
         self.listName = try container.decodeIfPresent(String.self, forKey: .listName)
         self.recipientCount = try container.decodeIfPresent(Int.self, forKey: .recipientCount)
         self.segmentOpts = try container.decodeIfPresent(FacebookAdRecipientsSegmentOpts.self, forKey: .segmentOpts)
+        self.segments = try container.decodeIfPresent(FacebookAdRecipientsSegments.self, forKey: .segments)
         self.segmentText = try container.decodeIfPresent(String.self, forKey: .segmentText)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -54,6 +75,7 @@ public struct FacebookAdRecipients: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.listName, forKey: .listName)
         try container.encodeIfPresent(self.recipientCount, forKey: .recipientCount)
         try container.encodeIfPresent(self.segmentOpts, forKey: .segmentOpts)
+        try container.encodeIfPresent(self.segments, forKey: .segments)
         try container.encodeIfPresent(self.segmentText, forKey: .segmentText)
     }
 
@@ -64,6 +86,7 @@ public struct FacebookAdRecipients: Codable, Hashable, Sendable {
         case listName = "list_name"
         case recipientCount = "recipient_count"
         case segmentOpts = "segment_opts"
+        case segments
         case segmentText = "segment_text"
     }
 }

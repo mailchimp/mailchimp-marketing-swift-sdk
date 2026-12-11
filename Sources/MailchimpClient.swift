@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 /// Use this class to access the different functions within the SDK. You can instantiate any number of clients with different configuration that will propagate to these functions.
@@ -5,6 +21,8 @@ public final class MailchimpClient: Sendable {
     public let root: RootClient
     public let accountExports: AccountExportsClient
     public let activityFeed: ActivityFeedClient
+    public let audiences: AudiencesClient
+    public let segments: SegmentsClient
     public let authorizedApps: AuthorizedAppsClient
     public let automations: AutomationsClient
     public let batchWebhooks: BatchWebhooksClient
@@ -110,6 +128,8 @@ public final class MailchimpClient: Sendable {
         self.root = RootClient(config: config)
         self.accountExports = AccountExportsClient(config: config)
         self.activityFeed = ActivityFeedClient(config: config)
+        self.audiences = AudiencesClient(config: config)
+        self.segments = SegmentsClient(config: config)
         self.authorizedApps = AuthorizedAppsClient(config: config)
         self.automations = AutomationsClient(config: config)
         self.batchWebhooks = BatchWebhooksClient(config: config)

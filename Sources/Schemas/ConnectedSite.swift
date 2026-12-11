@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 /// Information about a specific connected site.
@@ -10,6 +26,10 @@ public struct ConnectedSite: Codable, Hashable, Sendable {
     public let domain: String?
     /// The unique identifier for the site.
     public let foreignId: String?
+    /// Whether the Mailchimp tracking pixel is enabled for this connected site.
+    public let isPixelEnabled: Bool?
+    /// The unique identifier for the list associated with the connected site, if any. Required before enabling the Mailchimp tracking pixel.
+    public let listId: String?
     /// The platform of the connected site.
     public let platform: String?
     /// The script used to connect your site with Mailchimp.
@@ -26,6 +46,8 @@ public struct ConnectedSite: Codable, Hashable, Sendable {
         createdAt: Date? = nil,
         domain: String? = nil,
         foreignId: String? = nil,
+        isPixelEnabled: Bool? = nil,
+        listId: String? = nil,
         platform: String? = nil,
         siteScript: ConnectedSiteSiteScript? = nil,
         storeId: String? = nil,
@@ -36,6 +58,8 @@ public struct ConnectedSite: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.domain = domain
         self.foreignId = foreignId
+        self.isPixelEnabled = isPixelEnabled
+        self.listId = listId
         self.platform = platform
         self.siteScript = siteScript
         self.storeId = storeId
@@ -49,6 +73,8 @@ public struct ConnectedSite: Codable, Hashable, Sendable {
         self.createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt)
         self.domain = try container.decodeIfPresent(String.self, forKey: .domain)
         self.foreignId = try container.decodeIfPresent(String.self, forKey: .foreignId)
+        self.isPixelEnabled = try container.decodeIfPresent(Bool.self, forKey: .isPixelEnabled)
+        self.listId = try container.decodeIfPresent(String.self, forKey: .listId)
         self.platform = try container.decodeIfPresent(String.self, forKey: .platform)
         self.siteScript = try container.decodeIfPresent(ConnectedSiteSiteScript.self, forKey: .siteScript)
         self.storeId = try container.decodeIfPresent(String.self, forKey: .storeId)
@@ -63,6 +89,8 @@ public struct ConnectedSite: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.createdAt, forKey: .createdAt)
         try container.encodeIfPresent(self.domain, forKey: .domain)
         try container.encodeIfPresent(self.foreignId, forKey: .foreignId)
+        try container.encodeIfPresent(self.isPixelEnabled, forKey: .isPixelEnabled)
+        try container.encodeIfPresent(self.listId, forKey: .listId)
         try container.encodeIfPresent(self.platform, forKey: .platform)
         try container.encodeIfPresent(self.siteScript, forKey: .siteScript)
         try container.encodeIfPresent(self.storeId, forKey: .storeId)
@@ -75,6 +103,8 @@ public struct ConnectedSite: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case domain
         case foreignId = "foreign_id"
+        case isPixelEnabled = "is_pixel_enabled"
+        case listId = "list_id"
         case platform
         case siteScript = "site_script"
         case storeId = "store_id"

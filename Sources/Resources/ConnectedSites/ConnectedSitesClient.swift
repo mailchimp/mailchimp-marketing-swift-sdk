@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 public final class ConnectedSitesClient: Sendable {
@@ -128,6 +144,36 @@ public final class ConnectedSitesClient: Sendable {
         )
     }
 
+    /// Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Mailchimp
+    ///
+    /// private func main() async throws {
+    ///     let client = MailchimpClient(token: "<token>")
+    ///
+    ///     _ = try await client.connectedSites.patchConnectedSitesId(
+    ///         connectedSiteId: "connected_site_id",
+    ///         request: .init(listId: "1a2df69511")
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter connectedSiteId: The unique identifier for the site.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func patchConnectedSitesId(connectedSiteId: String, request: Requests.PatchConnectedSitesIdRequest, requestOptions: RequestOptions? = nil) async throws -> ConnectedSite {
+        return try await httpClient.performRequest(
+            method: .patch,
+            path: "/3.0/connected-sites/\(connectedSiteId)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: ConnectedSite.self
+        )
+    }
+
     /// Verify that the connected sites script has been installed, either via the script URL or fragment.
     ///
     /// ```swift
@@ -149,6 +195,56 @@ public final class ConnectedSitesClient: Sendable {
         return try await httpClient.performRequest(
             method: .post,
             path: "/3.0/connected-sites/\(connectedSiteId)/actions/verify-script-installation",
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Mailchimp
+    ///
+    /// private func main() async throws {
+    ///     let client = MailchimpClient(token: "<token>")
+    ///
+    ///     _ = try await client.connectedSites.postConnectedSitesIdActionsEnablePixel(connectedSiteId: "connected_site_id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter connectedSiteId: The unique identifier for the site.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func postConnectedSitesIdActionsEnablePixel(connectedSiteId: String, requestOptions: RequestOptions? = nil) async throws -> Void {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/3.0/connected-sites/\(connectedSiteId)/actions/enable-pixel",
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Disable the Mailchimp tracking pixel for a connected site.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Mailchimp
+    ///
+    /// private func main() async throws {
+    ///     let client = MailchimpClient(token: "<token>")
+    ///
+    ///     _ = try await client.connectedSites.postConnectedSitesIdActionsDisablePixel(connectedSiteId: "connected_site_id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter connectedSiteId: The unique identifier for the site.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func postConnectedSitesIdActionsDisablePixel(connectedSiteId: String, requestOptions: RequestOptions? = nil) async throws -> Void {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/3.0/connected-sites/\(connectedSiteId)/actions/disable-pixel",
             requestOptions: requestOptions
         )
     }

@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 
 /// Webhook configured for the given list.
@@ -12,8 +28,6 @@ public struct ListWebhooks: Codable, Hashable, Sendable {
     public let listId: String?
     /// Whether outbound deliveries are HMAC-signed.
     public let signingEnabled: Bool?
-    /// The HMAC signing secret. Returned exactly once at creation. This should be stored securely; if lost, delete and recreate the webhook to obtain a new secret.
-    public let signingSecret: String?
     /// The possible sources of any events that can trigger the webhook and whether they are enabled.
     public let sources: ListWebhooksSources?
     /// A valid URL for the Webhook.
@@ -27,7 +41,6 @@ public struct ListWebhooks: Codable, Hashable, Sendable {
         id: String? = nil,
         listId: String? = nil,
         signingEnabled: Bool? = nil,
-        signingSecret: String? = nil,
         sources: ListWebhooksSources? = nil,
         url: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -37,7 +50,6 @@ public struct ListWebhooks: Codable, Hashable, Sendable {
         self.id = id
         self.listId = listId
         self.signingEnabled = signingEnabled
-        self.signingSecret = signingSecret
         self.sources = sources
         self.url = url
         self.additionalProperties = additionalProperties
@@ -50,7 +62,6 @@ public struct ListWebhooks: Codable, Hashable, Sendable {
         self.id = try container.decodeIfPresent(String.self, forKey: .id)
         self.listId = try container.decodeIfPresent(String.self, forKey: .listId)
         self.signingEnabled = try container.decodeIfPresent(Bool.self, forKey: .signingEnabled)
-        self.signingSecret = try container.decodeIfPresent(String.self, forKey: .signingSecret)
         self.sources = try container.decodeIfPresent(ListWebhooksSources.self, forKey: .sources)
         self.url = try container.decodeIfPresent(String.self, forKey: .url)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -64,7 +75,6 @@ public struct ListWebhooks: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.id, forKey: .id)
         try container.encodeIfPresent(self.listId, forKey: .listId)
         try container.encodeIfPresent(self.signingEnabled, forKey: .signingEnabled)
-        try container.encodeIfPresent(self.signingSecret, forKey: .signingSecret)
         try container.encodeIfPresent(self.sources, forKey: .sources)
         try container.encodeIfPresent(self.url, forKey: .url)
     }
@@ -76,7 +86,6 @@ public struct ListWebhooks: Codable, Hashable, Sendable {
         case id
         case listId = "list_id"
         case signingEnabled = "signing_enabled"
-        case signingSecret = "signing_secret"
         case sources
         case url
     }

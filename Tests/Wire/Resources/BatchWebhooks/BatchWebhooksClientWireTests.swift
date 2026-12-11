@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 import Testing
 import Mailchimp
@@ -29,7 +45,6 @@ import Mailchimp
                       "enabled": true,
                       "id": "id",
                       "signing_enabled": true,
-                      "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                       "url": "http://yourdomain.com/webhook"
                     }
                   ]
@@ -65,7 +80,6 @@ import Mailchimp
                     enabled: Optional(true),
                     id: Optional("id"),
                     signingEnabled: Optional(true),
-                    signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
                     url: Optional("http://yourdomain.com/webhook")
                 )
             ])
@@ -88,8 +102,8 @@ import Mailchimp
                   "enabled": true,
                   "id": "id",
                   "signing_enabled": true,
-                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
-                  "url": "http://yourdomain.com/webhook"
+                  "url": "http://yourdomain.com/webhook",
+                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"
                 }
                 """#.utf8
             )
@@ -99,7 +113,7 @@ import Mailchimp
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = BatchWebhook(
+        let expectedResponse = CreateBatchWebhooksResponse(
             links: Optional([
                 [
                     BatchWebhookLinksItemItem(
@@ -110,8 +124,8 @@ import Mailchimp
             enabled: Optional(true),
             id: Optional("id"),
             signingEnabled: Optional(true),
-            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
-            url: Optional("http://yourdomain.com/webhook")
+            url: Optional("http://yourdomain.com/webhook"),
+            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM")
         )
         let response = try await client.batchWebhooks.create(
             request: .init(url: "http://yourdomain.com/webhook"),
@@ -134,7 +148,6 @@ import Mailchimp
                   "enabled": true,
                   "id": "id",
                   "signing_enabled": true,
-                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                   "url": "http://yourdomain.com/webhook"
                 }
                 """#.utf8
@@ -156,7 +169,6 @@ import Mailchimp
             enabled: Optional(true),
             id: Optional("id"),
             signingEnabled: Optional(true),
-            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
             url: Optional("http://yourdomain.com/webhook")
         )
         let response = try await client.batchWebhooks.get(
@@ -180,7 +192,6 @@ import Mailchimp
                   "enabled": true,
                   "id": "id",
                   "signing_enabled": true,
-                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                   "url": "http://yourdomain.com/webhook"
                 }
                 """#.utf8
@@ -202,7 +213,6 @@ import Mailchimp
             enabled: Optional(true),
             id: Optional("id"),
             signingEnabled: Optional(true),
-            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
             url: Optional("http://yourdomain.com/webhook")
         )
         let response = try await client.batchWebhooks.update(

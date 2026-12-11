@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import Foundation
 import Testing
 import Mailchimp
@@ -3161,7 +3177,7 @@ import Mailchimp
         let response = try await client.lists.createMemberNote(
             listId: "list_id",
             subscriberHash: "subscriber_hash",
-            request: .init(),
+            request: .init(note: "note"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -4961,7 +4977,6 @@ import Mailchimp
                       "id": "5d9a5e3f7b",
                       "list_id": "4ca5becb8d",
                       "signing_enabled": true,
-                      "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                       "sources": {
                         "admin": true,
                         "api": true,
@@ -5013,7 +5028,6 @@ import Mailchimp
                     id: Optional("5d9a5e3f7b"),
                     listId: Optional("4ca5becb8d"),
                     signingEnabled: Optional(true),
-                    signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
                     sources: Optional(ListWebhooksSources(
                         admin: Optional(true),
                         api: Optional(true),
@@ -5060,13 +5074,13 @@ import Mailchimp
                   "id": "5d9a5e3f7b",
                   "list_id": "4ca5becb8d",
                   "signing_enabled": true,
-                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                   "sources": {
                     "admin": true,
                     "api": true,
                     "user": true
                   },
-                  "url": "http://yourdomain.com/webhook"
+                  "url": "http://yourdomain.com/webhook",
+                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"
                 }
                 """#.utf8
             )
@@ -5076,7 +5090,7 @@ import Mailchimp
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = ListWebhooks(
+        let expectedResponse = CreateWebhookListsResponse(
             links: Optional([
                 ListWebhooksLinksItem(
                     href: Optional("href"),
@@ -5101,13 +5115,13 @@ import Mailchimp
             id: Optional("5d9a5e3f7b"),
             listId: Optional("4ca5becb8d"),
             signingEnabled: Optional(true),
-            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
             sources: Optional(ListWebhooksSources(
                 admin: Optional(true),
                 api: Optional(true),
                 user: Optional(true)
             )),
-            url: Optional("http://yourdomain.com/webhook")
+            url: Optional("http://yourdomain.com/webhook"),
+            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM")
         )
         let response = try await client.lists.createWebhook(
             listId: "list_id",
@@ -5149,7 +5163,6 @@ import Mailchimp
                   "id": "5d9a5e3f7b",
                   "list_id": "4ca5becb8d",
                   "signing_enabled": true,
-                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                   "sources": {
                     "admin": true,
                     "api": true,
@@ -5190,7 +5203,6 @@ import Mailchimp
             id: Optional("5d9a5e3f7b"),
             listId: Optional("4ca5becb8d"),
             signingEnabled: Optional(true),
-            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
             sources: Optional(ListWebhooksSources(
                 admin: Optional(true),
                 api: Optional(true),
@@ -5236,7 +5248,6 @@ import Mailchimp
                   "id": "5d9a5e3f7b",
                   "list_id": "4ca5becb8d",
                   "signing_enabled": true,
-                  "signing_secret": "zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM",
                   "sources": {
                     "admin": true,
                     "api": true,
@@ -5277,7 +5288,6 @@ import Mailchimp
             id: Optional("5d9a5e3f7b"),
             listId: Optional("4ca5becb8d"),
             signingEnabled: Optional(true),
-            signingSecret: Optional("zI3tsLziqBWhlz6V4PRlGg41u0gdhu7LhYXX4wa0ARM"),
             sources: Optional(ListWebhooksSources(
                 admin: Optional(true),
                 api: Optional(true),
