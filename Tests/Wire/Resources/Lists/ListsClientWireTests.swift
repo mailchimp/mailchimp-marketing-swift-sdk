@@ -477,6 +477,7 @@ import Mailchimp
                         {}
                       ],
                       "contact_id": "contact_id",
+                      "date_added": "2024-01-15T09:30:00Z",
                       "email_address": "email_address",
                       "email_client": "email_client",
                       "email_type": "email_type",
@@ -512,6 +513,7 @@ import Mailchimp
                         {}
                       ],
                       "contact_id": "contact_id",
+                      "date_added": "2024-01-15T09:30:00Z",
                       "email_address": "email_address",
                       "email_client": "email_client",
                       "email_type": "email_type",
@@ -576,6 +578,7 @@ import Mailchimp
                         )
                     ]),
                     contactId: Optional("contact_id"),
+                    dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     emailAddress: Optional("email_address"),
                     emailClient: Optional("email_client"),
                     emailType: Optional("email_type"),
@@ -615,6 +618,7 @@ import Mailchimp
                         )
                     ]),
                     contactId: Optional("contact_id"),
+                    dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     emailAddress: Optional("email_address"),
                     emailClient: Optional("email_client"),
                     emailType: Optional("email_type"),
@@ -1838,6 +1842,7 @@ import Mailchimp
                       ],
                       "consents_to_one_to_one_messaging": true,
                       "contact_id": "contact_id",
+                      "date_added": "2024-01-15T09:30:00Z",
                       "email_address": "email_address",
                       "email_client": "email_client",
                       "email_type": {
@@ -1916,6 +1921,7 @@ import Mailchimp
                     ]),
                     consentsToOneToOneMessaging: Optional(true),
                     contactId: Optional("contact_id"),
+                    dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     emailAddress: Optional("email_address"),
                     emailClient: Optional("email_client"),
                     emailType: Optional(JSONValue.object(
@@ -1998,6 +2004,7 @@ import Mailchimp
                   ],
                   "consents_to_one_to_one_messaging": true,
                   "contact_id": "contact_id",
+                  "date_added": "2024-01-15T09:30:00Z",
                   "email_address": "email_address",
                   "email_client": "email_client",
                   "email_type": {
@@ -2093,6 +2100,7 @@ import Mailchimp
             ]),
             consentsToOneToOneMessaging: Optional(true),
             contactId: Optional("contact_id"),
+            dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             emailAddress: Optional("email_address"),
             emailClient: Optional("email_client"),
             emailType: Optional(JSONValue.object(
@@ -2200,6 +2208,7 @@ import Mailchimp
                   ],
                   "consents_to_one_to_one_messaging": true,
                   "contact_id": "contact_id",
+                  "date_added": "2024-01-15T09:30:00Z",
                   "email_address": "email_address",
                   "email_client": "email_client",
                   "email_type": {
@@ -2295,6 +2304,7 @@ import Mailchimp
             ]),
             consentsToOneToOneMessaging: Optional(true),
             contactId: Optional("contact_id"),
+            dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             emailAddress: Optional("email_address"),
             emailClient: Optional("email_client"),
             emailType: Optional(JSONValue.object(
@@ -2399,6 +2409,7 @@ import Mailchimp
                   ],
                   "consents_to_one_to_one_messaging": true,
                   "contact_id": "contact_id",
+                  "date_added": "2024-01-15T09:30:00Z",
                   "email_address": "email_address",
                   "email_client": "email_client",
                   "email_type": {
@@ -2494,6 +2505,7 @@ import Mailchimp
             ]),
             consentsToOneToOneMessaging: Optional(true),
             contactId: Optional("contact_id"),
+            dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             emailAddress: Optional("email_address"),
             emailClient: Optional("email_client"),
             emailType: Optional(JSONValue.object(
@@ -2599,6 +2611,7 @@ import Mailchimp
                   ],
                   "consents_to_one_to_one_messaging": true,
                   "contact_id": "contact_id",
+                  "date_added": "2024-01-15T09:30:00Z",
                   "email_address": "email_address",
                   "email_client": "email_client",
                   "email_type": {
@@ -2694,6 +2707,7 @@ import Mailchimp
             ]),
             consentsToOneToOneMessaging: Optional(true),
             contactId: Optional("contact_id"),
+            dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             emailAddress: Optional("email_address"),
             emailClient: Optional("email_client"),
             emailType: Optional(JSONValue.object(
@@ -4020,6 +4034,7 @@ import Mailchimp
                         {}
                       ],
                       "contact_id": "contact_id",
+                      "date_added": "2024-01-15T09:30:00Z",
                       "email_address": "email_address",
                       "email_client": "email_client",
                       "email_type": "email_type",
@@ -4053,6 +4068,7 @@ import Mailchimp
                         {}
                       ],
                       "contact_id": "contact_id",
+                      "date_added": "2024-01-15T09:30:00Z",
                       "email_address": "email_address",
                       "email_client": "email_client",
                       "email_type": "email_type",
@@ -4118,6 +4134,7 @@ import Mailchimp
                         )
                     ]),
                     contactId: Optional("contact_id"),
+                    dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     emailAddress: Optional("email_address"),
                     emailClient: Optional("email_client"),
                     emailType: Optional("email_type"),
@@ -4155,6 +4172,7 @@ import Mailchimp
                         )
                     ]),
                     contactId: Optional("contact_id"),
+                    dateAdded: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     emailAddress: Optional("email_address"),
                     emailClient: Optional("email_client"),
                     emailType: Optional("email_type"),

@@ -24,6 +24,8 @@ public struct ListMembers: Codable, Hashable, Sendable {
     public let consentsToOneToOneMessaging: Bool?
     /// As Mailchimp evolves beyond email, you may eventually have contacts without email addresses. While the `id` is the MD5 hash of their email address, this `contact_id` is agnostic of contact’s inclusion of an email address.
     public let contactId: String?
+    /// The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.
+    public let dateAdded: Date?
     /// Email address for a subscriber.
     public let emailAddress: String?
     /// The list member's email client.
@@ -89,6 +91,7 @@ public struct ListMembers: Codable, Hashable, Sendable {
         links: [ListMembersLinksItem]? = nil,
         consentsToOneToOneMessaging: Bool? = nil,
         contactId: String? = nil,
+        dateAdded: Date? = nil,
         emailAddress: String? = nil,
         emailClient: String? = nil,
         emailType: JSONValue? = nil,
@@ -123,6 +126,7 @@ public struct ListMembers: Codable, Hashable, Sendable {
         self.links = links
         self.consentsToOneToOneMessaging = consentsToOneToOneMessaging
         self.contactId = contactId
+        self.dateAdded = dateAdded
         self.emailAddress = emailAddress
         self.emailClient = emailClient
         self.emailType = emailType
@@ -160,6 +164,7 @@ public struct ListMembers: Codable, Hashable, Sendable {
         self.links = try container.decodeIfPresent([ListMembersLinksItem].self, forKey: .links)
         self.consentsToOneToOneMessaging = try container.decodeIfPresent(Bool.self, forKey: .consentsToOneToOneMessaging)
         self.contactId = try container.decodeIfPresent(String.self, forKey: .contactId)
+        self.dateAdded = try container.decodeIfPresent(Date.self, forKey: .dateAdded)
         self.emailAddress = try container.decodeIfPresent(String.self, forKey: .emailAddress)
         self.emailClient = try container.decodeIfPresent(String.self, forKey: .emailClient)
         self.emailType = try container.decodeIfPresent(JSONValue.self, forKey: .emailType)
@@ -198,6 +203,7 @@ public struct ListMembers: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.links, forKey: .links)
         try container.encodeIfPresent(self.consentsToOneToOneMessaging, forKey: .consentsToOneToOneMessaging)
         try container.encodeIfPresent(self.contactId, forKey: .contactId)
+        try container.encodeIfPresent(self.dateAdded, forKey: .dateAdded)
         try container.encodeIfPresent(self.emailAddress, forKey: .emailAddress)
         try container.encodeIfPresent(self.emailClient, forKey: .emailClient)
         try container.encodeIfPresent(self.emailType, forKey: .emailType)
@@ -234,6 +240,7 @@ public struct ListMembers: Codable, Hashable, Sendable {
         case links = "_links"
         case consentsToOneToOneMessaging = "consents_to_one_to_one_messaging"
         case contactId = "contact_id"
+        case dateAdded = "date_added"
         case emailAddress = "email_address"
         case emailClient = "email_client"
         case emailType = "email_type"
