@@ -128,6 +128,11 @@ final class MailchimpMarketingAPITests: XCTestCase {
                 listId = id
             }
 
+            try await step("GET /3.0/lists/{list_id}") {
+                let list = try await client.lists.get(listId: listId)
+                try check(list.id == listId, "id = \(list.id ?? "nil"), want \(listId)")
+            }
+
             try await step("POST /3.0/lists/{list_id}/members") {
                 let member = try await client.lists.createMember(
                     listId: listId,
